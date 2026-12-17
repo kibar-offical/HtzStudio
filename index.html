@@ -787,11 +787,12 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 4px;
+      height: 6px;
       background: var(--border);
       border-radius: 999px;
       cursor: pointer;
-      margin: 3px 0;
+      margin: 4px 0;
+      touch-action: pan-y;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -802,9 +803,7 @@
       background: var(--accent);
       border: 2px solid var(--surface);
       box-shadow: 0 1px 3px rgba(26, 24, 22, 0.3);
-      transition: transform 0.1s ease;
     }
-    input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.08); }
     input[type="range"]::-moz-range-thumb {
       width: 14px;
       height: 14px;
@@ -1307,7 +1306,7 @@
         <div class="panel-head">
           <h2 id="p1Title">1. Kenar &amp; Radyus</h2>
           <div class="panel-actions">
-            <button id="linkRBtn" type="button" class="btn btn-xs btn-active">R Bağlı</button>
+            <button id="linkRBtn" type="button" class="hidden" aria-hidden="true"></button>
             <button id="autoRBtn" type="button" class="btn btn-xs">Otomatik R</button>
             <button id="recalcBtn" type="button" class="btn btn-xs">Yenile</button>
           </div>
@@ -1330,8 +1329,14 @@
           </div>
         </div>
 
+        <div id="rModeBtns" class="grid-3" role="group" aria-label="Radius mode">
+          <button data-rmode="all" type="button" class="btn btn-xs rmode-btn" id="rModeAllBtn">R Bağlı</button>
+          <button data-rmode="pair" type="button" class="btn btn-xs rmode-btn" id="rModePairBtn">Üst / Alt R</button>
+          <button data-rmode="split" type="button" class="btn btn-xs rmode-btn btn-active" id="rModeSplitBtn">R Ayrı</button>
+        </div>
+
         <!-- Linked single R slider -->
-        <div id="rLinkedRow" class="field">
+        <div id="rLinkedRow" class="field hidden">
           <div class="field-label">
             <label for="rAll" id="lblRAll">Tüm Köşe R</label>
             <span id="rAllVal" class="val mono">0 px</span>
@@ -1358,7 +1363,7 @@
         </div>
 
         <!-- Individual 4-corner R sliders -->
-        <div id="rSplitGrid" class="grid-2 hidden">
+        <div id="rSplitGrid" class="grid-2">
           <div class="field">
             <div class="field-label">
               <label for="rLT" id="lblRLT">Sol Üst R</label>
@@ -4516,7 +4521,7 @@ const EXTRA_UI_I18N = {
       compareOriginal: false,
       loupeActive: false,
       stepperMode: false,
-      radiusMode: "all",
+      radiusMode: "split",
       camShape: "circle",
       brushMode: "off",
       manualFrameEdit: null,
@@ -4733,8 +4738,10 @@ const EXTRA_UI_I18N = {
 
     function refreshLinkRLabel() {
       const m = state.radiusMode;
-      els.linkRBtn.textContent = m === "all" ? t("linkR") : (m === "pair" ? t("pairR") : t("unlinkR"));
-      els.linkRBtn.classList.toggle("btn-active", m !== "split");
+      const bAll = $("rModeAllBtn"), bPair = $("rModePairBtn"), bSplit = $("rModeSplitBtn");
+      if (bAll) { bAll.textContent = t("linkR"); bAll.classList.toggle("btn-active", m === "all"); }
+      if (bPair) { bPair.textContent = t("pairR"); bPair.classList.toggle("btn-active", m === "pair"); }
+      if (bSplit) { bSplit.textContent = t("unlinkR"); bSplit.classList.toggle("btn-active", m === "split"); }
       els.rLinkedRow.classList.toggle("hidden", m !== "all");
       els.rPairGrid.classList.toggle("hidden", m !== "pair");
       els.rSplitGrid.classList.toggle("hidden", m !== "split");
@@ -5766,6 +5773,34 @@ const EXTRA_UI_I18N = {
       updateMetadataUI();
     }
 
+    let _layerRaf = 0;
+    let _geomRaf = 0;
+    let _fullTimer = 0;
+    function scheduleLayerRefresh() {
+      if (_layerRaf) return;
+      _layerRaf = requestAnimationFrame(() => {
+        _layerRaf = 0;
+        runLayerRefreshOnly();
+      });
+    }
+    function scheduleGeometryAndLayers() {
+      if (_geomRaf) return;
+      _geomRaf = requestAnimationFrame(() => {
+        _geomRaf = 0;
+        if (!state.srcImageData) return;
+        analyzeGeometry();
+        runLayerRefreshOnly();
+      });
+    }
+    function scheduleFullAlgorithm() {
+      clearTimeout(_fullTimer);
+      _fullTimer = setTimeout(() => {
+        requestAnimationFrame(() => {
+          runFullAlgorithm();
+        });
+      }, 65);
+    }
+
     // --- Pure JS STORE ZIP (.htz) Builder ---
     const crcTable = (() => {
       const table = new Uint32Array(256);
@@ -5897,57 +5932,88 @@ const EXTRA_UI_I18N = {
       }
       refreshLinkRLabel();
     });
+    const rModeBtns = $("rModeBtns");
+    if (rModeBtns) {
+      rModeBtns.addEventListener("click", e => {
+        const btn = e.target.closest(".rmode-btn");
+        if (!btn) return;
+        const nextMode = btn.dataset.rmode;
+        if (!nextMode || nextMode === state.radiusMode) return;
+        state.radiusMode = nextMode;
+        const cur = state.manualRadii || (state.analysis ? state.analysis.autoRadii : { LT: 0, RT: 0, LB: 0, RB: 0 });
+        if (nextMode === "all") {
+          const avg = Math.round((cur.LT + cur.RT + cur.LB + cur.RB) / 4);
+          state.manualRadii = { LT: avg, RT: avg, LB: avg, RB: avg };
+          syncRadiiInputs(state.manualRadii);
+          runLayerRefreshOnly();
+        } else if (nextMode === "pair") {
+          const topAvg = Math.round((cur.LT + cur.RT) / 2);
+          const botAvg = Math.round((cur.LB + cur.RB) / 2);
+          state.manualRadii = { LT: topAvg, RT: topAvg, LB: botAvg, RB: botAvg };
+          syncRadiiInputs(state.manualRadii);
+          runLayerRefreshOnly();
+        }
+        refreshLinkRLabel();
+      });
+    }
     els.rTop.addEventListener("input", () => {
-      const base = state.manualRadii || (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
+      const base = state.manualRadii ? { ...state.manualRadii } : (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
       const v = Number(els.rTop.value);
       base.LT = v; base.RT = v;
       state.manualRadii = base;
-      syncRadiiInputs(base);
-      runLayerRefreshOnly();
+      els.rTopVal.textContent = `${v} px`;
+      els.rLT.value = v; els.rLTVal.textContent = `${v} px`;
+      els.rRT.value = v; els.rRTVal.textContent = `${v} px`;
+      scheduleLayerRefresh();
     });
     els.rBottom.addEventListener("input", () => {
-      const base = state.manualRadii || (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
+      const base = state.manualRadii ? { ...state.manualRadii } : (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
       const v = Number(els.rBottom.value);
       base.LB = v; base.RB = v;
       state.manualRadii = base;
-      syncRadiiInputs(base);
-      runLayerRefreshOnly();
+      els.rBottomVal.textContent = `${v} px`;
+      els.rLB.value = v; els.rLBVal.textContent = `${v} px`;
+      els.rRB.value = v; els.rRBVal.textContent = `${v} px`;
+      scheduleLayerRefresh();
     });
     els.rAll.addEventListener("input", () => {
       const v = Number(els.rAll.value);
       state.manualRadii = { LT: v, RT: v, LB: v, RB: v };
-      syncRadiiInputs(state.manualRadii);
-      runLayerRefreshOnly();
+      els.rAllVal.textContent = `${v} px`;
+      els.rTop.value = v; els.rTopVal.textContent = `${v} px`;
+      els.rBottom.value = v; els.rBottomVal.textContent = `${v} px`;
+      ["LT", "RT", "LB", "RB"].forEach(k => { els["r" + k].value = v; els["r" + k + "Val"].textContent = `${v} px`; });
+      scheduleLayerRefresh();
     });
     ["LT", "RT", "LB", "RB"].forEach(k => {
       els["r" + k].addEventListener("input", () => {
-        const base = state.manualRadii || (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
+        const base = state.manualRadii ? { ...state.manualRadii } : (state.analysis ? { ...state.analysis.autoRadii } : { LT: 0, RT: 0, LB: 0, RB: 0 });
         base[k] = Number(els["r" + k].value);
         state.manualRadii = base;
         els["r" + k + "Val"].textContent = `${base[k]} px`;
-        runLayerRefreshOnly();
+        scheduleLayerRefresh();
       });
     });
 
-    els.greenTol.addEventListener("input", () => { els.greenTolVal.textContent = els.greenTol.value; runFullAlgorithm(); });
+    els.greenTol.addEventListener("input", () => { els.greenTolVal.textContent = els.greenTol.value; scheduleFullAlgorithm(); });
     els.edgeOffset.addEventListener("input", () => {
       const v = Number(els.edgeOffset.value);
       els.edgeOffsetVal.textContent = `${v > 0 ? "+" : ""}${v} px`;
-      if (state.srcImageData) { analyzeGeometry(); runLayerRefreshOnly(); }
+      if (state.srcImageData) scheduleGeometryAndLayers();
     });
-    els.featherSlider.addEventListener("input", () => { els.featherVal.textContent = `${els.featherSlider.value} px`; runLayerRefreshOnly(); });
-    els.despillSlider.addEventListener("input", () => { els.despillVal.textContent = `${els.despillSlider.value}%`; runLayerRefreshOnly(); });
-    els.preserveNonGreen.addEventListener("change", runLayerRefreshOnly);
-    els.moveFgToGlare.addEventListener("change", runLayerRefreshOnly);
+    els.featherSlider.addEventListener("input", () => { els.featherVal.textContent = `${els.featherSlider.value} px`; scheduleLayerRefresh(); });
+    els.despillSlider.addEventListener("input", () => { els.despillVal.textContent = `${els.despillSlider.value}%`; scheduleLayerRefresh(); });
+    els.preserveNonGreen.addEventListener("change", scheduleLayerRefresh);
+    els.moveFgToGlare.addEventListener("change", scheduleLayerRefresh);
     els.highlightFg.addEventListener("change", renderDisplay);
-    els.fgContrast.addEventListener("input", () => { els.fgContrastVal.textContent = `${els.fgContrast.value}%`; runLayerRefreshOnly(); });
-    els.fgThresh.addEventListener("input", () => { els.fgThreshVal.textContent = els.fgThresh.value; runLayerRefreshOnly(); });
-    els.fgFeather.addEventListener("input", () => { els.fgFeatherVal.textContent = `${els.fgFeather.value}%`; runLayerRefreshOnly(); });
-    els.camScale.addEventListener("input", () => { els.camScaleVal.textContent = `${els.camScale.value}%`; runLayerRefreshOnly(); });
-    els.enableGlare.addEventListener("change", runLayerRefreshOnly);
-    els.contrastSlider.addEventListener("input", () => { els.contrastVal.textContent = `${els.contrastSlider.value}%`; runLayerRefreshOnly(); });
-    els.glareThresh.addEventListener("input", () => { els.glareThreshVal.textContent = els.glareThresh.value; runLayerRefreshOnly(); });
-    els.glareStrength.addEventListener("input", () => { els.glareStrengthVal.textContent = `${els.glareStrength.value}%`; runLayerRefreshOnly(); });
+    els.fgContrast.addEventListener("input", () => { els.fgContrastVal.textContent = `${els.fgContrast.value}%`; scheduleLayerRefresh(); });
+    els.fgThresh.addEventListener("input", () => { els.fgThreshVal.textContent = els.fgThresh.value; scheduleLayerRefresh(); });
+    els.fgFeather.addEventListener("input", () => { els.fgFeatherVal.textContent = `${els.fgFeather.value}%`; scheduleLayerRefresh(); });
+    els.camScale.addEventListener("input", () => { els.camScaleVal.textContent = `${els.camScale.value}%`; scheduleLayerRefresh(); });
+    els.enableGlare.addEventListener("change", scheduleLayerRefresh);
+    els.contrastSlider.addEventListener("input", () => { els.contrastVal.textContent = `${els.contrastSlider.value}%`; scheduleLayerRefresh(); });
+    els.glareThresh.addEventListener("input", () => { els.glareThreshVal.textContent = els.glareThresh.value; scheduleLayerRefresh(); });
+    els.glareStrength.addEventListener("input", () => { els.glareStrengthVal.textContent = `${els.glareStrength.value}%`; scheduleLayerRefresh(); });
     els.brushSize.addEventListener("input", () => { els.brushSizeVal.textContent = `${els.brushSize.value} px`; });
     els.tplName.addEventListener("input", () => {
       updateMetadataUI();
