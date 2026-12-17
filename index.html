@@ -7,58 +7,60 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f2f5f9;
-      --surface: #ffffff;
-      --surface-2: #f7f9fc;
-      --surface-3: #eaf0f7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #d4dde9;
-      --border-strong: #64748b;
-      --accent: #0369a1;
-      --accent-hover: #075985;
+      /* Optical Drafting-Table Light Palette (Warm Paper + Deep Ink + Burnt Copper) */
+      --bg: #f3f1ec;
+      --surface: #fdfcf9;
+      --surface-2: #f4f1ea;
+      --surface-3: #e8e3d9;
+      --text: #1a1816;
+      --muted: #57524a;
+      --border: #d8d1c5;
+      --border-strong: #8b8378;
+      --accent: #b8430b;
+      --accent-hover: #9a3412;
       --accent-fg: #ffffff;
-      --accent-soft: #e0f2fe;
-      --success: #047857;
-      --success-hover: #065f46;
+      --accent-soft: #faeae0;
+      --success: #15803d;
+      --success-hover: #166534;
       --success-fg: #ffffff;
-      --success-soft: #ecfdf5;
+      --success-soft: #e6f4ea;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --warning: #92400e;
-      --warning-soft: #fffbeb;
-      --checker-a: #e6ecf4;
-      --checker-b: #f4f7fb;
-      --radius: 12px;
-      --radius-sm: 8px;
+      --warning-soft: #fef3c7;
+      --checker-a: #e7e2d8;
+      --checker-b: #f7f4ee;
+      --radius: 10px;
+      --radius-sm: 7px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     html.dark {
       color-scheme: dark;
-      --bg: #0b101b;
-      --surface: #111827;
-      --surface-2: #182234;
-      --surface-3: #202e46;
-      --text: #f1f5f9;
-      --muted: #a3b1c6;
-      --border: #2b3a52;
-      --border-strong: #64748b;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --accent-fg: #082032;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --success: #34d399;
-      --success-hover: #6ee7b7;
+      /* Carbon Darkroom Palette (Matte Obsidian + Warm Chalk + Signal Amber-Copper) */
+      --bg: #121110;
+      --surface: #1b1917;
+      --surface-2: #24211e;
+      --surface-3: #2e2a26;
+      --text: #f3efe8;
+      --muted: #b0a99f;
+      --border: #332f2b;
+      --border-strong: #78716c;
+      --accent: #fb923c;
+      --accent-hover: #fdba74;
+      --accent-fg: #1c1208;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+      --success: #4ade80;
+      --success-hover: #86efac;
       --success-fg: #052e16;
-      --success-soft: rgba(52, 211, 153, 0.14);
+      --success-soft: rgba(74, 222, 128, 0.14);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.14);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.14);
-      --checker-a: #151e2f;
-      --checker-b: #0e1524;
+      --checker-a: #201e1c;
+      --checker-b: #161413;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +75,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     @media (min-width: 1024px) {
       body {
@@ -99,7 +102,7 @@
 
     button, select, input, label[for], summary { font-family: inherit; }
     button:not(:disabled), select, label.btn, summary { cursor: pointer; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
     button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible,
     label.btn:focus-within, [role="button"]:focus-visible {
       outline: 2px solid var(--accent);
@@ -117,7 +120,7 @@
       .app-header { position: sticky; top: 0; }
     }
     .header-inner {
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 6px 10px;
       display: flex;
@@ -126,7 +129,7 @@
       gap: 8px;
     }
     @media (min-width: 640px) {
-      .header-inner { padding: 8px 16px; }
+      .header-inner { padding: 7px 14px; }
     }
     .brand {
       display: flex;
@@ -134,23 +137,36 @@
       gap: 8px;
       min-width: 0;
     }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .brand-titles { min-width: 0; line-height: 1.15; }
     .brand-titles h1 {
       margin: 0;
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     @media (min-width: 640px) {
-      .brand-titles h1 { font-size: 15px; }
+      .brand-titles h1 { font-size: 14px; }
     }
     .brand-sub {
       display: none;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
-      font-weight: 500;
+      font-family: var(--font-mono);
+      letter-spacing: 0.01em;
     }
     @media (min-width: 640px) {
       .brand-sub { display: block; }
@@ -158,7 +174,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -168,41 +184,40 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
       font-size: 12px;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
     .btn:hover:not(:disabled) {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
     }
-    .btn-sm { padding: 4px 8px; font-size: 11px; }
-    .btn-xs { padding: 3px 7px; font-size: 11px; font-weight: 600; }
-    .btn-icon {
-      width: 30px;
-      height: 30px;
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; min-height: 30px; }
+    .btn-xs { padding: 3px 7px; font-size: 11px; min-height: 25px; font-weight: 600; }
+    .btn-help {
+      width: 28px;
+      height: 28px;
       padding: 0;
       border-radius: var(--radius-sm);
-    }
-    .btn-help {
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
+      flex-shrink: 0;
     }
-    .btn-help:hover { background: var(--accent); color: var(--accent-fg); }
+    .btn-help:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     .btn-accent {
       background: var(--accent);
       color: var(--accent-fg);
@@ -241,13 +256,17 @@
       font-size: 12px;
       min-width: 0;
     }
+    select.ctrl-select:hover, input[type="text"].ctrl-input:hover {
+      border-color: var(--border-strong);
+    }
     select.ctrl-select:focus, input[type="text"].ctrl-input:focus {
       border-color: var(--accent);
+      background: var(--surface);
       outline: 2px solid var(--accent-soft);
       outline-offset: 0;
     }
-    .lang-select { max-width: 96px; font-weight: 500; }
-    @media (min-width: 640px) { .lang-select { max-width: 124px; } }
+    .lang-select { max-width: 90px; font-weight: 500; min-height: 30px; padding: 3px 6px; font-size: 11.5px; }
+    @media (min-width: 640px) { .lang-select { max-width: 118px; } }
     .w-full { width: 100%; }
 
     /* Main Workspace Grid */
@@ -255,7 +274,7 @@
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 8px;
       display: flex;
@@ -263,14 +282,14 @@
       gap: 8px;
     }
     @media (min-width: 640px) {
-      .workspace { padding: 12px 16px; gap: 12px; }
+      .workspace { padding: 10px 14px; gap: 10px; }
     }
     @media (min-width: 1024px) {
       .workspace {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 368px;
+        grid-template-columns: minmax(0, 1fr) 356px;
         align-items: start;
-        gap: 14px;
+        gap: 12px;
       }
     }
 
@@ -284,6 +303,12 @@
       flex-direction: column;
       overflow: hidden;
     }
+    @media (min-width: 1024px) {
+      .stage-card {
+        position: sticky;
+        top: 56px;
+      }
+    }
     .stage-toolbar {
       padding: 5px 6px;
       background: var(--surface-2);
@@ -295,12 +320,15 @@
     .view-tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 3px;
+      gap: 2px;
       width: 100%;
+      background: var(--surface-3);
+      padding: 2px;
+      border-radius: var(--radius-sm);
     }
     .view-tab {
-      padding: 5px 4px;
-      border-radius: var(--radius-sm);
+      padding: 4px 4px;
+      border-radius: 5px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
@@ -311,18 +339,20 @@
       text-overflow: ellipsis;
       text-align: center;
       min-width: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
-    .view-tab:hover { background: var(--surface-3); color: var(--text); }
+    .view-tab:hover { color: var(--text); }
     .view-tab.active {
-      background: var(--accent-soft);
+      background: var(--surface);
       color: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(26, 24, 22, 0.08);
     }
     .stage-tools {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
       width: 100%;
       padding-top: 4px;
@@ -330,7 +360,7 @@
     }
     @media (min-width: 768px) {
       .stage-toolbar {
-        padding: 6px 8px;
+        padding: 5px 8px;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -338,19 +368,19 @@
         flex-wrap: nowrap;
       }
       .view-tabs {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
         width: auto;
-        flex: 1 1 auto;
+        flex: 0 1 auto;
         min-width: 0;
         overflow-x: auto;
       }
       .view-tabs::-webkit-scrollbar { height: 0; }
       .view-tab {
         flex-shrink: 0;
-        font-size: 12px;
-        padding: 5px 10px;
+        font-size: 11.5px;
+        padding: 4px 10px;
         overflow: visible;
       }
       .stage-tools {
@@ -373,16 +403,17 @@
       border: 0;
       background: transparent;
       color: var(--text);
-      padding: 4px 8px;
+      padding: 3px 7px;
+      min-height: 23px;
       font-size: 12px;
       font-weight: 700;
     }
-    .zoom-group button:hover { background: var(--surface-3); }
+    .zoom-group button:hover { background: var(--surface-2); }
     .zoom-group .zoom-pct {
       border-inline: 1px solid var(--border);
       color: var(--accent);
       font-size: 11px;
-      min-width: 44px;
+      min-width: 42px;
     }
 
     .checkerboard {
@@ -392,8 +423,8 @@
         linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
         linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
     }
     .canvas-zone {
       position: relative;
@@ -406,20 +437,17 @@
       user-select: none;
     }
     @media (min-width: 640px) {
-      .canvas-zone { height: clamp(280px, 43dvh, 460px); padding: 14px; }
+      .canvas-zone { height: clamp(280px, 44dvh, 460px); padding: 14px; }
     }
     @media (min-width: 1024px) {
-      .canvas-zone { height: auto; min-height: 580px; }
+      .canvas-zone { height: calc(100vh - 150px); min-height: 480px; max-height: 760px; }
     }
     #displayCanvas {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 6px;
+      border-radius: 5px;
       object-fit: contain;
       cursor: crosshair;
-    }
-    @media (min-width: 1024px) {
-      #displayCanvas { max-height: 700px; }
     }
     #loupeCanvas {
       position: absolute;
@@ -428,7 +456,7 @@
       border-radius: 999px;
       border: 2px solid var(--accent);
       background: var(--bg);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 10px 24px rgba(26, 24, 22, 0.35);
     }
     .mobile-zoom-chip {
       position: absolute;
@@ -445,66 +473,98 @@
     }
     @media (min-width: 640px) { .mobile-zoom-chip { display: none !important; } }
 
+    /* Empty Dropzone with Drafting Registration Marks (Identity Motif) */
     .empty-drop {
       position: absolute;
       inset: 12px;
       z-index: 10;
       background: var(--surface);
-      border: 2px dashed var(--border-strong);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
-      gap: 10px;
+      padding: 18px;
+      gap: 9px;
       transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .empty-drop::before,
+    .empty-drop::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .empty-drop::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: var(--radius);
+    }
+    .empty-drop::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 2px 2px 0;
+      border-bottom-right-radius: var(--radius);
     }
     .empty-drop.dragover {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
     .empty-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .empty-drop h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .empty-drop h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      max-width: 420px;
+    }
     .empty-drop p {
       margin: 0;
       font-size: 12px;
       color: var(--muted);
-      max-width: 440px;
+      max-width: 390px;
     }
     .empty-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 2px;
+      gap: 6px;
+      margin-top: 4px;
     }
     .empty-steps {
       display: none;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
       gap: 6px;
       font-size: 11px;
       color: var(--muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
     }
     @media (min-width: 640px) { .empty-steps { display: flex; } }
     .step-chip {
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 2px 8px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     /* Status Bar */
@@ -515,7 +575,7 @@
       color: var(--muted);
     }
     .status-row {
-      padding: 5px 10px;
+      padding: 4px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -530,9 +590,9 @@
       white-space: nowrap;
     }
     .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
       background: var(--success);
       flex-shrink: 0;
     }
@@ -541,11 +601,12 @@
     .desktop-only { display: none; }
     @media (min-width: 768px) { .desktop-only { display: inline; } }
     .status-drawer {
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
+      background: var(--surface);
     }
     .legend-row {
       display: flex;
@@ -579,7 +640,7 @@
       .controls-col {
         flex: none;
         overflow: visible;
-        gap: 10px;
+        gap: 9px;
         padding-bottom: 24px;
       }
     }
@@ -594,21 +655,28 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 4px;
+      padding: 3px;
     }
     .ctrl-tabs {
       flex: 1;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
+      gap: 2px;
     }
     @media (min-width: 1024px) {
       .ctrl-tabs { display: none; }
-      .ctrl-bar { position: static; justify-content: flex-end; background: transparent; border: 0; padding: 0; }
+      .ctrl-bar {
+        position: static;
+        justify-content: flex-end;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin-bottom: -2px;
+      }
     }
     .ctrl-tab {
-      padding: 6px 4px;
-      border-radius: 6px;
+      padding: 5px 4px;
+      border-radius: 5px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
@@ -628,10 +696,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
     @media (max-width: 1023px) {
       .panel.mobile-hidden { display: none; }
@@ -641,34 +709,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
     }
     .panel-head h2 {
       margin: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text);
+      letter-spacing: -0.01em;
     }
     .panel-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 10px;
+      gap: 7px 10px;
     }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
     }
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
     }
     .grid-5 {
       display: grid;
@@ -695,6 +766,7 @@
       color: var(--accent);
       font-weight: 700;
       white-space: nowrap;
+      font-size: 10.5px;
     }
     .form-label {
       display: block;
@@ -707,40 +779,44 @@
       margin: 0;
       font-size: 11px;
       color: var(--muted);
+      line-height: 1.35;
     }
 
-    /* Sliders + Stepper */
+    /* Tactile Instrument Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 4px;
       background: var(--border);
       border-radius: 999px;
       cursor: pointer;
+      margin: 3px 0;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
       background: var(--accent);
       border: 2px solid var(--surface);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 1px 3px rgba(26, 24, 22, 0.3);
+      transition: transform 0.1s ease;
     }
+    input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.08); }
     input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
       background: var(--accent);
       border: 2px solid var(--surface);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 1px 3px rgba(26, 24, 22, 0.3);
     }
     @media (max-width: 1023px) {
-      input[type="range"] { height: 7px; }
-      input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
-      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      input[type="range"] { height: 6px; }
+      input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; border-radius: 6px; }
+      input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 6px; }
     }
     .stepper-box {
       display: none;
@@ -751,14 +827,14 @@
     .controls-col.stepper-mode input[type="range"] { display: none; }
     .stepper-btn {
       padding: 4px 0;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
       font-size: 13px;
     }
-    .stepper-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .stepper-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
     .check-row {
       display: flex;
@@ -775,8 +851,8 @@
       cursor: pointer;
     }
     .check-label input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       accent-color: var(--accent);
       cursor: pointer;
       margin: 0;
@@ -784,14 +860,15 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
       font-size: 10px;
       font-weight: 700;
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
       white-space: nowrap;
+      font-family: var(--font-mono);
     }
     .badge.ok {
       background: var(--success-soft);
@@ -801,16 +878,16 @@
 
     .divider {
       border-top: 1px solid var(--border);
-      padding-top: 8px;
+      padding-top: 7px;
     }
     .sub-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .switch-row {
       display: flex;
@@ -822,8 +899,8 @@
       cursor: pointer;
     }
     .switch-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--accent);
       margin: 0;
       cursor: pointer;
@@ -832,7 +909,7 @@
     .input-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .input-row input { flex: 1; }
 
@@ -841,7 +918,7 @@
       color: var(--danger);
       border: 1px solid var(--danger);
       border-radius: var(--radius-sm);
-      padding: 7px 9px;
+      padding: 6px 8px;
       font-size: 11px;
       display: none;
       flex-direction: column;
@@ -851,10 +928,11 @@
     .apk-status {
       font-size: 11px;
       font-weight: 600;
-      padding: 7px 9px;
+      padding: 6px 8px;
       border-radius: var(--radius-sm);
       display: none;
       word-break: break-word;
+      font-family: var(--font-mono);
     }
     .apk-status.show { display: block; }
     .apk-status.ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
@@ -864,16 +942,16 @@
     .ext-banner {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 7px;
+      padding: 6px;
       font-size: 11px;
     }
     .ext-banner img {
-      width: 38px;
-      height: 52px;
+      width: 36px;
+      height: 50px;
       object-fit: contain;
       border-radius: 4px;
       border: 1px solid var(--border);
@@ -884,8 +962,8 @@
     .coord-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 7px;
+      border-radius: 5px;
+      padding: 4px 6px;
       font-size: 11px;
     }
     .coord-card span { display: block; font-size: 10px; color: var(--muted); }
@@ -894,34 +972,34 @@
       margin: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px;
-      font-size: 11px;
+      border-radius: 5px;
+      padding: 7px;
+      font-size: 10.5px;
       color: var(--accent);
       overflow-x: auto;
-      max-height: 140px;
+      max-height: 132px;
     }
     .history-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      max-height: 112px;
+      gap: 3px;
+      max-height: 108px;
       overflow-y: auto;
     }
     .history-item {
       width: 100%;
       text-align: start;
       padding: 4px 7px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 11px;
+      font-size: 10.5px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .history-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .history-item:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
     details.drawer {
       background: var(--surface-2);
@@ -929,7 +1007,7 @@
       border-radius: var(--radius-sm);
     }
     details.drawer > summary {
-      padding: 7px 10px;
+      padding: 6px 9px;
       font-size: 11px;
       font-weight: 700;
       color: var(--text);
@@ -940,10 +1018,10 @@
     }
     details.drawer > summary::-webkit-details-marker { display: none; }
     .drawer-body {
-      padding: 0 10px 10px;
+      padding: 0 9px 9px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     /* Toast */
@@ -952,116 +1030,146 @@
       bottom: 14px;
       inset-inline-end: 14px;
       z-index: 70;
-      max-width: 320px;
-      padding: 9px 12px;
+      max-width: 310px;
+      padding: 8px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--accent);
       background: var(--surface);
       color: var(--text);
       font-size: 12px;
       font-weight: 500;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 24px rgba(26, 24, 22, 0.22);
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .toast-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
       background: var(--accent);
       flex-shrink: 0;
     }
     .toast.err { border-color: var(--danger); }
     .toast.err .toast-dot { background: var(--danger); }
 
-    /* Help Modal */
+    /* Compact Simplified Guide Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(18, 17, 16, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-card {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 600px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 520px;
       width: 100%;
-      max-height: 86dvh;
+      max-height: 84dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 22px 48px rgba(18, 17, 16, 0.38);
     }
     .modal-head {
-      padding: 14px 16px 10px;
+      padding: 12px 14px 9px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
-    .modal-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .modal-head h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+    .modal-head p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
     .help-tabs {
-      display: flex;
-      gap: 4px;
-      padding: 8px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      padding: 6px 14px;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
-      overflow-x: auto;
     }
     .help-tab {
-      padding: 5px 10px;
+      padding: 5px 6px;
       border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
     }
+    .help-tab:hover { color: var(--text); }
     .help-tab.active {
       background: var(--surface);
       color: var(--accent);
       border-color: var(--accent);
     }
     .modal-body {
-      padding: 14px 16px;
+      padding: 12px 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .help-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 8px 10px;
     }
     .help-item h3 {
-      margin: 0 0 3px;
-      font-size: 12px;
+      margin: 0 0 2px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--accent);
     }
     .help-item p {
       margin: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text);
-      line-height: 1.48;
+      line-height: 1.42;
+    }
+    .prompt-code {
+      margin: 4px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text);
+      user-select: all;
+      max-height: 82px;
+      overflow-y: auto;
+    }
+    .help-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .help-steps-grid { grid-template-columns: 1fr; }
     }
     .modal-foot {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-top: 1px solid var(--border);
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
     }
   </style>
 </head>
@@ -1069,11 +1177,19 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <button id="helpBtn" type="button" class="btn-help" aria-label="Help">?</button>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="12" height="16" rx="2.8" />
+            <path d="M8 5h4" />
+            <path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2H6" opacity="0.6" />
+            <path d="M18 14v2.5a1.5 1.5 0 0 1-1.5 1.5H14" opacity="0.6" />
+          </svg>
+        </span>
         <div class="brand-titles">
           <h1 id="appTitle">HTZ &amp; APK Studio</h1>
           <span id="appSub" class="brand-sub">HiShoot2i V2 · API 36</span>
         </div>
+        <button id="helpBtn" type="button" class="btn-help" aria-label="Help">?</button>
       </div>
 
       <div class="header-actions">
@@ -1126,20 +1242,22 @@
       <div id="canvasDropZone" class="canvas-zone checkerboard">
         <div id="emptyDropzone" class="empty-drop" role="button" tabindex="0">
           <div class="empty-icon" aria-hidden="true">
-            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
             </svg>
           </div>
           <h2 id="emptyTitle">Yeşil ekranlı telefon görseli veya .HTZ yükleyin</h2>
-          <p id="emptySub">PNG, JPG veya WebP mockup seçerseniz kenar, radyus ve katmanlar otomatik çıkarılır.</p>
+          <p id="emptySub">Mockup yükleyin; kenarlar ve radyus otomatik bulunur. Hazır .htz ile doğrudan .APK üretin.</p>
           <div class="empty-actions">
-            <button id="emptyUploadBtn" type="button" class="btn btn-accent">Yükle</button>
-            <button id="tryDemoBtn" type="button" class="btn">Örnek Cihaz Dene</button>
+            <button id="emptyUploadBtn" type="button" class="btn btn-sm btn-accent">Yükle</button>
+            <button id="tryDemoBtn" type="button" class="btn btn-sm">Örnek Cihaz Dene</button>
+            <button id="copyPromptQuickBtn" type="button" class="btn btn-sm">Promptu Kopyala</button>
+            <button id="sendPromptQuickBtn" type="button" class="btn btn-sm btn-success">Promptu Gönder</button>
           </div>
           <div class="empty-steps">
-            <span id="emptyChip1" class="step-chip">Kenar &amp; Radyus</span>
-            <span id="emptyChip2" class="step-chip">Ön Plan &amp; Yansıma</span>
-            <span id="emptyChip3" class="step-chip">.HTZ &amp; .APK</span>
+            <span id="emptyChip1" class="step-chip">01 Kenar</span>
+            <span id="emptyChip2" class="step-chip">02 Ön Plan</span>
+            <span id="emptyChip3" class="step-chip">03 .HTZ/.APK</span>
           </div>
         </div>
 
@@ -1339,7 +1457,7 @@
           </div>
         </div>
 
-        <div class="divider" style="display:flex;flex-direction:column;gap:7px">
+        <div class="divider" style="display:flex;flex-direction:column;gap:6px">
           <div class="grid-5" id="brushModeBtns">
             <button data-brush="off" type="button" class="btn btn-xs brush-btn btn-active" id="brushOffBtn">Kapalı</button>
             <button data-brush="add" type="button" class="btn btn-xs brush-btn" id="brushAddBtn">+ Ekle</button>
@@ -1457,11 +1575,11 @@
               <span id="apkHistoryTitle">Önceki Paket Adları (0)</span>
               <span id="apkHistoryArrow">▾</span>
             </button>
-            <div id="apkHistoryBody" class="history-list hidden" style="margin-top:6px"></div>
+            <div id="apkHistoryBody" class="history-list hidden" style="margin-top:5px"></div>
           </div>
         </div>
 
-        <button id="convertApkBtn" type="button" disabled class="btn btn-success w-full" style="padding:9px 12px;font-size:12px">
+        <button id="convertApkBtn" type="button" disabled class="btn btn-success w-full" style="padding:8px 12px;font-size:12px">
           APK Oluştur ve İndir (HiShoot2i V2)
         </button>
         <div id="apkStatusBox" class="apk-status"></div>
@@ -1499,7 +1617,7 @@
     <span id="toastText"></span>
   </div>
 
-  <!-- Comprehensive 4-Tab Help Modal -->
+  <!-- Simplified Compact Guide Modal -->
   <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -1507,33 +1625,44 @@
           <h2 id="helpModalTitle">HTZ &amp; APK Studio Kılavuzu</h2>
           <p id="helpModalSub"></p>
         </div>
-        <button id="helpCloseBtn" type="button" class="btn btn-sm" aria-label="Close">✕</button>
+        <button id="helpCloseBtn" type="button" class="btn btn-xs" aria-label="Close">✕</button>
       </div>
 
       <div class="help-tabs" id="helpTabs" role="tablist">
         <button type="button" role="tab" data-htab="start" class="help-tab active" id="hTabStart">Başlangıç</button>
         <button type="button" role="tab" data-htab="layers" class="help-tab" id="hTabLayers">Katmanlar</button>
         <button type="button" role="tab" data-htab="tips" class="help-tab" id="hTabTips">İpuçları</button>
-        <button type="button" role="tab" data-htab="fix" class="help-tab" id="hTabFix">Sorun Giderme</button>
+        <button type="button" role="tab" data-htab="fix" class="help-tab" id="hTabFix">Çözümler</button>
       </div>
 
       <div class="modal-body" id="helpBody">
-        <div data-hpanel="start" class="help-panel" style="display:flex;flex-direction:column;gap:8px">
-          <div class="help-item"><h3 id="hStart1T"></h3><p id="hStart1D"></p></div>
-          <div class="help-item"><h3 id="hStart2T"></h3><p id="hStart2D"></p></div>
-          <div class="help-item"><h3 id="hStart3T"></h3><p id="hStart3D"></p></div>
+        <div data-hpanel="start" class="help-panel" style="display:flex;flex-direction:column;gap:7px">
+          <div class="help-item" style="display:flex;flex-direction:column;gap:5px">
+            <h3 id="hStart0T" style="margin:0"></h3>
+            <p id="hStart0Guide"></p>
+            <p id="hStart0D" class="prompt-code"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;margin-top:2px">
+              <button id="copyPromptBtn" type="button" class="btn btn-xs">Promptu Kopyala</button>
+              <button id="sendPromptBtn" type="button" class="btn btn-xs btn-accent">Promptu Gönder</button>
+            </div>
+          </div>
+          <div class="help-steps-grid">
+            <div class="help-item"><h3 id="hStart1T"></h3><p id="hStart1D"></p></div>
+            <div class="help-item"><h3 id="hStart2T"></h3><p id="hStart2D"></p></div>
+            <div class="help-item"><h3 id="hStart3T"></h3><p id="hStart3D"></p></div>
+          </div>
         </div>
-        <div data-hpanel="layers" class="help-panel hidden" style="display:flex;flex-direction:column;gap:8px">
+        <div data-hpanel="layers" class="help-panel hidden" style="display:flex;flex-direction:column;gap:6px">
           <div class="help-item"><h3 id="hLayer1T"></h3><p id="hLayer1D"></p></div>
           <div class="help-item"><h3 id="hLayer2T"></h3><p id="hLayer2D"></p></div>
           <div class="help-item"><h3 id="hLayer3T"></h3><p id="hLayer3D"></p></div>
         </div>
-        <div data-hpanel="tips" class="help-panel hidden" style="display:flex;flex-direction:column;gap:8px">
+        <div data-hpanel="tips" class="help-panel hidden" style="display:flex;flex-direction:column;gap:6px">
           <div class="help-item"><h3 id="hTip1T"></h3><p id="hTip1D"></p></div>
           <div class="help-item"><h3 id="hTip2T"></h3><p id="hTip2D"></p></div>
           <div class="help-item"><h3 id="hTip3T"></h3><p id="hTip3D"></p></div>
         </div>
-        <div data-hpanel="fix" class="help-panel hidden" style="display:flex;flex-direction:column;gap:8px">
+        <div data-hpanel="fix" class="help-panel hidden" style="display:flex;flex-direction:column;gap:6px">
           <div class="help-item"><h3 id="hFix1T"></h3><p id="hFix1D"></p></div>
           <div class="help-item"><h3 id="hFix2T"></h3><p id="hFix2D"></p></div>
           <div class="help-item"><h3 id="hFix3T"></h3><p id="hFix3D"></p></div>
@@ -1542,12 +1671,16 @@
       </div>
 
       <div class="modal-foot">
-        <button id="helpOkBtn" type="button" class="btn btn-accent">Anladım</button>
+        <label class="check-label" style="font-size:11px;color:var(--muted)">
+          <input id="dontShowGuideChk" type="checkbox" />
+          <span id="lblDontShowGuide">Başlangıçta bir daha otomatik gösterme</span>
+        </label>
+        <button id="helpOkBtn" type="button" class="btn btn-sm btn-accent">Anladım</button>
       </div>
     </div>
   </div>
 
-  <script>
+<script>
   (() => {
     "use strict";
 
@@ -1566,7 +1699,7 @@ const UI_I18N = {
     themeDark: "Koyu",
     upload: "Yükle",
     emptyTitle: "Yeşil ekranlı telefon görseli veya .HTZ yükleyin",
-    emptySub: "PNG, JPG veya WebP mockup seçerseniz kenar, radyus ve katmanlar otomatik çıkarılır. Hazır bir .htz veya .zip yüklerseniz doğrudan imzalı .APK (HiShoot2i V2) üretebilirsiniz.",
+    emptySub: "Mockup yükleyin; kenarlar ve radyus otomatik bulunur. Hazır .htz ile doğrudan .APK üretin.",
     tryDemo: "Örnek Cihaz Dene",
     chip1: "Kenar & Radyus",
     chip2: "Ön Plan & Yansıma",
@@ -1671,39 +1804,47 @@ const UI_I18N = {
     dlGlare: "glare.png",
     dlPreview: "preview.png",
     helpTitle: "HTZ & APK Studio Kılavuzu",
-    helpSub: "Yeşil ekranlı mockup görselinden HiShoot2i V2 uyumlu .HTZ ve imzalı .APK üretme rehberi.",
+    helpSub: "3 adımda HiShoot2i V2 uyumlu .HTZ ve .APK oluşturun.",
     helpCloseAria: "Kılavuzu kapat",
+    dontShowGuide: "Başlangıçta bir daha otomatik gösterme",
     helpOk: "Anladım",
     hTabStart: "Başlangıç",
     hTabLayers: "Katmanlar",
     hTabTips: "İpuçları",
     hTabFix: "Sorun Giderme",
-    hStart1T: "1. Görsel veya .HTZ Yükleyin",
-    hStart1D: "Yeşil ekranlı bir telefon görseli (PNG/JPG/WebP) seçin veya sürükleyip bırakın. Algoritma ekran kenarlarını, köşe radyusunu ve kamerayı otomatik algılar. Hazır bir .htz / .zip yüklerseniz doğrudan APK dönüştürücü açılır.",
-    hStart2T: "2. Katmanları Kontrol Edin",
-    hStart2D: "Algoritma sekmesinde sarı kenar çizgilerinin ve kırmızı köşe noktalarının ekrana oturduğunu kontrol edin. Gerekirse Kenar Kaydır, R Bağlı veya Ön Plan fırçasıyla ince ayar yapın.",
-    hStart3T: "3. Paketleyin ve İndirin",
-    hStart3D: "Üst çubuktan .HTZ (5 dosyalı standart arşiv) veya .APK (v1+v2 imzalı, API 36 HiShoot2i V2 paketi) oluşturun. Yüklemeden önce Örnek Cihaz Dene ile tüm akışı test edebilirsiniz.",
+    hStart0T: "1. Ekranı yeşile çevir (zorunlu)",
+    hStart0Guide: "Görseli Gemini'ye ekleyip bu promptu gönderin, sonucu indirip buraya yükleyin.",
+    sendPrompt: "Promptu Gönder",
+    tPromptSent: "Prompt kopyalandı, Gemini açılıyor. Görselinizi ekleyip yapıştırarak gönderin.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Promptu Kopyala",
+    tPromptCopied: "Yeşil ekran promptu panoya kopyalandı.",
+    hStart1T: "2. Yükle",
+    hStart1D: "PNG, JPG, WebP veya hazır .htz dosyasını sürükleyip bırakın. Kenarlar ve kamera otomatik bulunur.",
+    hStart2T: "3. Kontrol et",
+    hStart2D: "Sarı çizgiler ve köşe noktaları oturdu mu bakın. Gerekirse Kenar Kaydır, R veya fırça ile düzeltin.",
+    hStart3T: "4. İndir",
+    hStart3D: "Üst çubuktan .HTZ veya imzalı .APK indirin. Önce Örnek Cihaz Dene ile akışı görebilirsiniz.",
     hLayer1T: "Algoritma & frame.png",
-    hLayer1D: "Algoritma görünümü algılanan örnekleme bantlarını, uzatılmış kenar doğrularını ve köşe kesişimlerini gösterir. frame.png, ekran alanı oyulmuş şeffaf cihaz gövdesidir.",
+    hLayer1D: "Ekran alanı oyulmuş şeffaf telefon gövdesi. Algoritma görünümünde kesim çizgileri gösterilir.",
     hLayer2T: "Ön Plan (Kamera / Ada / Parmak) & Fırça",
-    hLayer2D: "Ekran içindeki yeşil olmayan alanları ayırır. Yuvarlak veya Dinamik Ada modu üst kamerayı düzgün şekillendirir. Fırça yalnızca oyulmuş ekran içinde çalışır, dış çerçeveye zarar vermez. Geri Al (Ctrl+Z) son fırça darbesini geri alır.",
+    hLayer2D: "Kamera, Dinamik Ada ve parmakları korur. Fırça sadece ekran içinde çalışır (Ctrl+Z geri alır).",
     hLayer3T: "glare.png, shadow.png & preview.png",
-    hLayer3D: "glare.png ekran camındaki ışık yansımalarını kontrastla çıkarır (glare'a Taşı açıksa ön plan da buraya eklenir). shadow.png uyumluluk katmanıdır. preview.png örnek duvar kağıtlı birleşik önizlemedir.",
+    hLayer3D: "glare.png cam yansımasını çıkarır. shadow.png uyumluluk katmanıdır. preview.png son önizlemedir.",
     hTip1T: "Yakınlaştırma, Büyüteç ve Karşılaştırma",
-    hTip1D: "Mobilde iki parmakla yakınlaştırıp sürükleyebilir, masaüstünde fare tekerleği veya − / + düğmelerini kullanabilirsiniz. Büyüteç 3.5× piksel görünümü açar. Space tuşu veya Orijinal düğmesi ham görselle hızlı karşılaştırma yapar.",
+    hTip1D: "İki parmak veya tekerlek ile yakınlaştırın. Büyüteç 3.5× piksel gösterir.",
     hTip2T: "Kısayollar",
-    hTip2D: "Ctrl+Z: Son fırça darbesini geri al. Space (basılı tut veya tıkla): Orijinal görseli göster. Escape: Yardım penceresini kapat. − / + modu mobilde 1 px hassas ayar için idealdir.",
+    hTip2D: "Ctrl+Z: Geri al · Space: Orijinal görsel · Esc: Rehberi kapat · −/+ modu: 1 px hassas ayar.",
     hTip3T: "APK Paket Adı & Swap Frame/Glare",
-    hTip3D: "Android aynı paket adına sahip ikinci bir APK'yı yeni şablon olarak eklemez, eskisinin üzerine yazar. Her cihaz için farklı ad veya son ek (01) kullanın. Swap Frame & Glare seçeneği HiShoot2i V2 katman sırası uyumu içindir.",
+    hTip3D: "Aynı APK paket adı eski şablonu ezer. Her cihaz için farklı ad veya +01 son eki kullanın.",
     hFix1T: "Yeşil ekran algılanmıyor",
-    hFix1D: "Yeşil Toleransı kaydırıcısını artırıp Yenile'ye basın. Çok soluk veya yansımalı yeşil ekranlarda toleransı 65–85 aralığına çekmek yardımcı olur.",
+    hFix1D: "Yeşil Toleransını 65–85 arasına çıkarıp Yenile'ye basın.",
     hFix2T: "Kenarlarda yeşil hale veya tırtık var",
-    hFix2D: "Kenar Kaydır değerini −1 veya +1 px deneyin. Yumuşatma (Feather) değerini 1.4–2.2 px aralığına, Hare Sil (Despill) değerini %85–100 seviyesine getirin.",
+    hFix2D: "Kenar Kaydır −1/+1 px deneyin; Yumuşatma 1.4–2.2 px, Hare Sil %85–100 yapın.",
     hFix3T: "Kamera veya Dinamik Ada kesiliyor",
-    hFix3D: "Ön Plan sekmesinde Koru kutusunu işaretleyin, Eşik değerini düşürün veya Kamera Boyutu kaydırıcısını artırın. Kalan küçük noktalar için + Ekle fırçasını kullanın.",
+    hFix3D: "Koru açık olsun, Eşik değerini düşürün veya + Ekle fırçasıyla tamamlayın.",
     hFix4T: "Yeni APK yüklenince eski şablon silindi",
-    hFix4D: "Aynı APK paket adını yeniden kullandınız. Paket adı alanındaki Adı Eşle veya + Son Ek düğmesine basarak benzersiz bir paket adı oluşturup yeniden paketleyin.",
+    hFix4D: "Adı Eşle veya + Son Ek ile benzersiz paket adı verip yeniden oluşturun.",
     tDemo: "Örnek cihaz yüklendi. Kenar, kamera adası ve yansıma katmanları hazır.",
     tRecalc: "Kenar çizgileri ve köşe radyusları yeniden hesaplandı.",
     tBrushReset: "Fırça düzenlemeleri sıfırlandı.",
@@ -1738,7 +1879,7 @@ const UI_I18N = {
     themeDark: "Dark",
     upload: "Upload",
     emptyTitle: "Upload a green-screen phone image or .HTZ",
-    emptySub: "Drop a PNG, JPG, or WebP mockup to detect screen edges, corner radius, and layers automatically, or open an existing .htz / .zip to export a signed .APK (HiShoot2i V2).",
+    emptySub: "Drop a mockup for auto edge and radius detection, or open an .htz file to export a signed .APK.",
     tryDemo: "Try Demo Device",
     chip1: "Edges & Radius",
     chip2: "Foreground & Glare",
@@ -1843,39 +1984,47 @@ const UI_I18N = {
     dlGlare: "glare.png",
     dlPreview: "preview.png",
     helpTitle: "HTZ & APK Studio Guide",
-    helpSub: "Build HiShoot2i V2 .HTZ archives and signed .APK packages from green-screen phone mockups.",
+    helpSub: "Create HiShoot2i V2 .HTZ and signed .APK packages in minutes.",
     helpCloseAria: "Close help guide",
+    dontShowGuide: "Do not show automatically on startup",
     helpOk: "Got it",
     hTabStart: "Quick Start",
     hTabLayers: "Layers",
     hTabTips: "Tips",
     hTabFix: "Troubleshooting",
-    hStart1T: "1. Upload Image or .HTZ",
-    hStart1D: "Pick or drop a green-screen mockup (PNG/JPG/WebP). Edges, corner radii, and camera cutouts are detected automatically. Drop an existing .htz / .zip to go straight to APK export.",
-    hStart2T: "2. Inspect & Refine Layers",
-    hStart2D: "Check that the yellow edge lines and red corner dots hug the screen in the Algorithm tab. Fine-tune with Edge Offset, Linked R, or the Foreground brush.",
-    hStart3T: "3. Package & Export",
-    hStart3D: "Download .HTZ (standard 5-file root ZIP) or .APK (v1+v2 signed, API 36 HiShoot2i V2 package) from the header. Use Try Demo Device to test the workflow first.",
+    hStart0T: "1. Make screen green (required)",
+    hStart0Guide: "Upload your phone image to Gemini with this prompt, then download and drop it here.",
+    sendPrompt: "Send Prompt",
+    tPromptSent: "Prompt copied, opening Gemini. Attach your image and paste to send.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Copy Prompt",
+    tPromptCopied: "Green screen prompt copied to clipboard.",
+    hStart1T: "2. Upload",
+    hStart1D: "Drop a PNG, JPG, WebP, or ready .htz file. Edges and camera cutouts are detected automatically.",
+    hStart2T: "3. Review",
+    hStart2D: "Check the yellow lines and corner dots. Adjust with Edge Offset, R, or the brush if needed.",
+    hStart3T: "4. Export",
+    hStart3D: "Download .HTZ or signed .APK from the top bar. Try the Demo Device first if you want.",
     hLayer1T: "Algorithm & frame.png",
-    hLayer1D: "Algorithm view draws sampling bands, extended edge lines, and corner intersections. frame.png is the device body with the screen area cleanly cut out.",
+    hLayer1D: "Device body with the screen cut out. Algorithm view shows the detected cut lines.",
     hLayer2T: "Foreground (Camera / Island / Fingers) & Brush",
-    hLayer2D: "Keeps non-green elements inside the screen. Circle and Dynamic Island modes smooth the top cutout. The brush works strictly inside the screen area and supports Undo (Ctrl+Z).",
+    hLayer2D: "Keeps camera, Dynamic Island, and fingers. Brush works strictly inside the screen (Ctrl+Z).",
     hLayer3T: "glare.png, shadow.png & preview.png",
-    hLayer3D: "glare.png extracts glass reflections by contrast (and includes foreground elements when Move to glare is on). shadow.png keeps package compatibility. preview.png shows the composite preview.",
+    hLayer3D: "glare.png extracts glass reflections. shadow.png keeps compatibility. preview.png is the final preview.",
     hTip1T: "Zoom, Loupe & Compare",
-    hTip1D: "Pinch with two fingers on mobile, or use the mouse wheel and − / + buttons on desktop. Loupe opens a 3.5× pixel magnifier. Press Space or Original to compare with the raw source.",
+    hTip1D: "Pinch or scroll to zoom. Loupe opens a 3.5× pixel magnifier.",
     hTip2T: "Shortcuts",
-    hTip2D: "Ctrl+Z: Undo last brush stroke. Space: Toggle original image preview. Escape: Close help modal. Stepper (− / +) mode makes 1 px tweaks easy on touch screens.",
+    hTip2D: "Ctrl+Z: Undo · Space: Original · Esc: Close guide · −/+ mode: 1 px touch nudges.",
     hTip3T: "APK Package Name & Swap Frame/Glare",
-    hTip3D: "Android overwrites an existing template when you reuse the same package name. Always pick a unique name or suffix (01). Swap Frame & Glare matches HiShoot2i V2 layer ordering.",
+    hTip3D: "Reusing the same APK package ID overwrites the old template. Use a unique name or +01 suffix.",
     hFix1T: "Green screen not detected",
-    hFix1D: "Raise Green Tolerance and click Refresh. Pale or heavily reflected green screens usually work best around 65 to 85.",
+    hFix1D: "Raise Green Tolerance to 65-85 and click Refresh.",
     hFix2T: "Green halo or jagged edges",
-    hFix2D: "Adjust Edge Offset by −1 or +1 px. Set Feather to 1.4 to 2.2 px and Despill to 85% to 100%.",
+    hFix2D: "Try Edge Offset -1/+1 px, Feather 1.4-2.2 px, and Despill 85-100%.",
     hFix3T: "Camera or Dynamic Island is cut off",
-    hFix3D: "Enable Preserve in Foreground, lower Threshold, or raise Camera Size. Use the + Add brush to restore small details.",
+    hFix3D: "Keep Preserve on, lower Threshold, or paint back details with + Add.",
     hFix4T: "Installing new APK replaced old template",
-    hFix4D: "The same package name was reused. Click Sync Name or + Suffix to assign a unique ID before rebuilding.",
+    hFix4D: "Click Sync Name or + Suffix for a unique package ID and rebuild.",
     tDemo: "Demo device loaded with edges, camera island, and glass reflection.",
     tRecalc: "Edge lines and corner radii recalculated.",
     tBrushReset: "Brush edits reset.",
@@ -2017,11 +2166,19 @@ const UI_I18N = {
     helpTitle: "HTZ & APK Studio Bələdçisi",
     helpSub: "Yaşıl ekranlı mockup-dan HiShoot2i V2 .HTZ və imzalı .APK hazırlamaq üçün qısa təlimat.",
     helpCloseAria: "Bələdçini bağla",
+    dontShowGuide: "Başlanğıcda bir daha avtomatik göstərmə",
     helpOk: "Başa düşdüm",
     hTabStart: "Başlanğıc",
     hTabLayers: "Qatlar",
     hTabTips: "İpuçları",
     hTabFix: "Həllər",
+    hStart0T: "Ekranı Yaşıl Etmə Promptu",
+    hStart0Guide: "Əvvəlcə telefon şəklini Gemini-yə yükləyib aşağıdakı ingilis dilində promptu göndərin. Yaşıl ekranlı nəticəni endirib bura yükləyin.",
+    sendPrompt: "Promptu Göndər",
+    tPromptSent: "Prompt kopyalandı, Gemini açılır. Şəkli əlavə edib yapışdırın.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Promptu Kopyala",
+    tPromptCopied: "Yaşıl ekran promptu kopyalandı.",
     hStart1T: "1. Şəkil və ya .HTZ Yükləyin",
     hStart1D: "Yaşıl ekranlı şəkil (PNG/JPG/WebP) seçin. Alqoritm kənarları, radiusu və kameranı avtomatik tapır. Hazır .htz / .zip birbaşa APK rejimində açılır.",
     hStart2T: "2. Qatları Tənzimləyin",
@@ -2189,11 +2346,19 @@ const UI_I18N = {
     helpTitle: "HTZ & APK Studio Hilfe",
     helpSub: "Leitfaden zum Erstellen von HiShoot2i V2 .HTZ-Archiven und signierten .APK-Paketen.",
     helpCloseAria: "Hilfe schließen",
+    dontShowGuide: "Beim Start nicht mehr automatisch anzeigen",
     helpOk: "Verstanden",
     hTabStart: "Schnellstart",
     hTabLayers: "Ebenen",
     hTabTips: "Tipps",
     hTabFix: "Fehlerhilfe",
+    hStart0T: "Greenscreen-Prompt (KI-Bildeditor)",
+    hStart0Guide: "Laden Sie Ihr Telefon-Mockup zuerst in Gemini hoch und senden Sie den englischen Prompt unten. Laden Sie das Greenscreen-Bild herunter und fügen Sie es hier ein.",
+    sendPrompt: "Prompt senden",
+    tPromptSent: "Prompt kopiert, Gemini wird geöffnet. Bild anhängen und einfügen.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Prompt kopieren",
+    tPromptCopied: "Greenscreen-Prompt in die Zwischenablage kopiert.",
     hStart1T: "1. Bild oder .HTZ laden",
     hStart1D: "Wählen Sie ein Greenscreen-Mockup (PNG/JPG/WebP) oder ziehen Sie ein bestehendes .htz / .zip direkt in den APK-Export.",
     hStart2T: "2. Ebenen prüfen",
@@ -2361,11 +2526,19 @@ const UI_I18N = {
     helpTitle: "Guide HTZ & APK Studio",
     helpSub: "Créez des archives .HTZ et des .APK signés HiShoot2i V2 à partir d'un mockup écran vert.",
     helpCloseAria: "Fermer l'aide",
+    dontShowGuide: "Ne plus afficher automatiquement au démarrage",
     helpOk: "Compris",
     hTabStart: "Démarrage",
     hTabLayers: "Calques",
     hTabTips: "Astuces",
     hTabFix: "Dépannage",
+    hStart0T: "Prompt écran vert (Éditeur IA)",
+    hStart0Guide: "Importez d'abord votre image de téléphone dans Gemini et envoyez le prompt anglais ci-dessous. Téléchargez le résultat écran vert puis importez-le ici.",
+    sendPrompt: "Envoyer le prompt",
+    tPromptSent: "Prompt copié, ouverture de Gemini. Joignez l'image et collez.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Copier le prompt",
+    tPromptCopied: "Prompt écran vert copié.",
     hStart1T: "1. Importer une image ou un .HTZ",
     hStart1D: "Choisissez un mockup (PNG/JPG/WebP) pour la détection automatique, ou un .htz / .zip pour passer directement à l'APK.",
     hStart2T: "2. Ajuster les calques",
@@ -2533,11 +2706,19 @@ const UI_I18N = {
     helpTitle: "Guía HTZ & APK Studio",
     helpSub: "Crea archivos .HTZ y .APK firmados HiShoot2i V2 desde mockups con pantalla verde.",
     helpCloseAria: "Cerrar ayuda",
+    dontShowGuide: "No mostrar automáticamente al iniciar",
     helpOk: "Entendido",
     hTabStart: "Inicio",
     hTabLayers: "Capas",
     hTabTips: "Consejos",
     hTabFix: "Problemas",
+    hStart0T: "Prompt para pantalla verde (Editor IA)",
+    hStart0Guide: "Primero sube la imagen de tu teléfono a Gemini y envía el prompt en inglés de abajo. Descarga el resultado con pantalla verde y súbelo aquí.",
+    sendPrompt: "Enviar prompt",
+    tPromptSent: "Prompt copiado, abriendo Gemini. Adjunta tu imagen y pega.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Copiar prompt",
+    tPromptCopied: "Prompt de pantalla verde copiado.",
     hStart1T: "1. Sube imagen o .HTZ",
     hStart1D: "Elige un mockup (PNG/JPG/WebP) para detección automática o un .htz / .zip para exportar el APK directamente.",
     hStart2T: "2. Revisa las capas",
@@ -2705,11 +2886,19 @@ const UI_I18N = {
     helpTitle: "Guia HTZ & APK Studio",
     helpSub: "Crie arquivos .HTZ e .APK assinados HiShoot2i V2 a partir de mockups com tela verde.",
     helpCloseAria: "Fechar ajuda",
+    dontShowGuide: "Não mostrar automaticamente ao iniciar",
     helpOk: "Entendi",
     hTabStart: "Início",
     hTabLayers: "Camadas",
     hTabTips: "Dicas",
     hTabFix: "Soluções",
+    hStart0T: "Prompt de tela verde (Editor IA)",
+    hStart0Guide: "Primeiro envie a imagem do seu celular ao Gemini com o prompt em inglês abaixo. Baixe o resultado com tela verde e envie aqui.",
+    sendPrompt: "Enviar prompt",
+    tPromptSent: "Prompt copiado, abrindo Gemini. Anexe sua imagem e cole.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Copiar prompt",
+    tPromptCopied: "Prompt de tela verde copiado.",
     hStart1T: "1. Envie imagem ou .HTZ",
     hStart1D: "Escolha um mockup (PNG/JPG/WebP) para detecção automática ou um .htz / .zip para ir direto ao APK.",
     hStart2T: "2. Ajuste as camadas",
@@ -2877,11 +3066,19 @@ const UI_I18N = {
     helpTitle: "Guida HTZ & APK Studio",
     helpSub: "Crea archivi .HTZ e .APK firmati HiShoot2i V2 da mockup con schermo verde.",
     helpCloseAria: "Chiudi guida",
+    dontShowGuide: "Non mostrare automaticamente all'avvio",
     helpOk: "Ho capito",
     hTabStart: "Avvio",
     hTabLayers: "Livelli",
     hTabTips: "Consigli",
     hTabFix: "Risoluzione",
+    hStart0T: "Prompt schermo verde (Editor IA)",
+    hStart0Guide: "Prima carica la foto del telefono su Gemini e invia il prompt in inglese qui sotto. Scarica l'immagine con schermo verde e caricala qui.",
+    sendPrompt: "Invia prompt",
+    tPromptSent: "Prompt copiato, apertura di Gemini. Allega l'immagine e incolla.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Copia prompt",
+    tPromptCopied: "Prompt schermo verde copiato.",
     hStart1T: "1. Carica immagine o .HTZ",
     hStart1D: "Scegli un mockup (PNG/JPG/WebP) per il rilevamento automatico o un .htz / .zip per passare subito all'APK.",
     hStart2T: "2. Regola i livelli",
@@ -3049,11 +3246,19 @@ const UI_I18N = {
     helpTitle: "Справка HTZ & APK Studio",
     helpSub: "Создание архивов .HTZ и подписанных .APK для HiShoot2i V2 из зелёного экрана.",
     helpCloseAria: "Закрыть справку",
+    dontShowGuide: "Больше не показывать при запуске",
     helpOk: "Понятно",
     hTabStart: "Старт",
     hTabLayers: "Слои",
     hTabTips: "Советы",
     hTabFix: "Проблемы",
+    hStart0T: "Промпт для зелёного экрана (ИИ-редактор)",
+    hStart0Guide: "Сначала загрузите изображение телефона в Gemini и отправьте английский промпт ниже. Скачайте результат с зелёным экраном и загрузите его сюда.",
+    sendPrompt: "Отправить промпт",
+    tPromptSent: "Промпт скопирован, открывается Gemini. Прикрепите фото и вставьте.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "Копировать промпт",
+    tPromptCopied: "Промпт для зелёного экрана скопирован.",
     hStart1T: "1. Загрузите изображение или .HTZ",
     hStart1D: "Выберите мокап (PNG/JPG/WebP) для автоопределения или готовый .htz / .zip для прямого экспорта APK.",
     hStart2T: "2. Настройте слои",
@@ -3221,11 +3426,19 @@ const UI_I18N = {
     helpTitle: "دليل HTZ & APK Studio",
     helpSub: "إنشاء أرشيف .HTZ وحزمة .APK موقّعة متوافقة مع HiShoot2i V2.",
     helpCloseAria: "إغلاق الدليل",
+    dontShowGuide: "عدم الإظهار تلقائياً عند البدء",
     helpOk: "فهمت",
     hTabStart: "البداية",
     hTabLayers: "الطبقات",
     hTabTips: "نصائح",
     hTabFix: "حل المشاكل",
+    hStart0T: "أمر تحويل الشاشة إلى خضراء",
+    hStart0Guide: "أولاً ارفع صورة هاتفك إلى Gemini وأرسل الأمر الإنجليزي أدناه. نزّل الصورة ذات الشاشة الخضراء ثم ارفعها هنا.",
+    sendPrompt: "إرسال الأمر",
+    tPromptSent: "تم نسخ الأمر وجارٍ فتح Gemini. أرفق صورتك ثم الصق وأرسل.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "نسخ الأمر",
+    tPromptCopied: "تم نسخ أمر الشاشة الخضراء.",
     hStart1T: "1. ارفع صورة أو ملف .HTZ",
     hStart1D: "اختر صورة (PNG/JPG/WebP) للاكتشاف التلقائي، أو ملف .htz / .zip لتحويله مباشرة إلى APK.",
     hStart2T: "2. راجع الطبقات",
@@ -3393,11 +3606,19 @@ const UI_I18N = {
     helpTitle: "راهنمای HTZ & APK Studio",
     helpSub: "ساخت فایل‌های .HTZ و .APK امضاشده برای HiShoot2i V2.",
     helpCloseAria: "بستن راهنما",
+    dontShowGuide: "در شروع به صورت خودکار نمایش داده نشود",
     helpOk: "متوجه شدم",
     hTabStart: "شروع",
     hTabLayers: "لایه‌ها",
     hTabTips: "نکات",
     hTabFix: "رفع خطا",
+    hStart0T: "پرامپت سبز کردن صفحه نمایش",
+    hStart0Guide: "ابتدا تصویر گوشی خود را در Gemini بارگذاری کرده و پرامپت انگلیسی زیر را ارسال کنید. تصویر پرده سبز را دانلود کرده و اینجا بارگذاری کنید.",
+    sendPrompt: "ارسال پرامپت",
+    tPromptSent: "پرامپت کپی شد و Gemini باز می‌شود. تصویر را پیوست کرده و جای‌گذاری کنید.",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "کپی پرامپت",
+    tPromptCopied: "پرامپت پرده سبز کپی شد.",
     hStart1T: "1. تصویر یا .HTZ بارگذاری کنید",
     hStart1D: "یک ماکاپ (PNG/JPG/WebP) برای تشخیص خودکار یا فایل .htz / .zip برای تبدیل مستقیم به APK انتخاب کنید.",
     hStart2T: "2. لایه‌ها را تنظیم کنید",
@@ -3565,11 +3786,19 @@ const UI_I18N = {
     helpTitle: "HTZ & APK Studio 使用指南",
     helpSub: "将绿幕手机样机制作成 HiShoot2i V2 .HTZ 压缩包与已签名 .APK。",
     helpCloseAria: "关闭指南",
+    dontShowGuide: "启动时不再自动显示",
     helpOk: "知道了",
     hTabStart: "快速开始",
     hTabLayers: "图层说明",
     hTabTips: "技巧快捷键",
     hTabFix: "问题排查",
+    hStart0T: "绿幕替换提示词（AI 修图）",
+    hStart0Guide: "请先将手机图片上传至 Gemini，并发送下方英文提示词。下载生成的绿幕图片后再上传到此工具。",
+    sendPrompt: "发送提示词",
+    tPromptSent: "提示词已复制，正在打开 Gemini。请上传图片后粘贴发送。",
+    hStart0D: "Replace only the phone screen display content in this image with a completely flat, solid, uniform chroma key green (#00FF00). Keep the phone body, bezels, rounded corners, front camera / Dynamic Island cutout, hands and fingers, background, lighting, and shadows completely unchanged. Do not add any text, icons, or gradients on the screen, and avoid green color spill onto the bezels or fingers.",
+    copyPrompt: "复制提示词",
+    tPromptCopied: "绿幕提示词已复制。",
     hStart1T: "1. 上传图片或 .HTZ",
     hStart1D: "选择绿幕样机（PNG/JPG/WebP）自动识别，或直接导入 .htz / .zip 转换 APK。",
     hStart2T: "2. 调整图层",
@@ -4328,6 +4557,10 @@ const EXTRA_UI_I18N = {
       fileInput: $("fileInput"),
       emptyUploadBtn: $("emptyUploadBtn"),
       tryDemoBtn: $("tryDemoBtn"),
+      copyPromptQuickBtn: $("copyPromptQuickBtn"),
+      copyPromptBtn: $("copyPromptBtn"),
+      sendPromptBtn: $("sendPromptBtn"),
+      sendPromptQuickBtn: $("sendPromptQuickBtn"),
       downloadHtzBtn: $("downloadHtzBtn"),
       downloadApkTopBtn: $("downloadApkTopBtn"),
       convertApkBtn: $("convertApkBtn"),
@@ -4394,6 +4627,7 @@ const EXTRA_UI_I18N = {
       helpModal: $("helpModal"),
       helpCloseBtn: $("helpCloseBtn"),
       helpOkBtn: $("helpOkBtn"),
+      dontShowGuideChk: $("dontShowGuideChk"),
       tplName: $("tplName"),
       tplAuthor: $("tplAuthor"),
       apkPackageInput: $("apkPackageInput"),
@@ -4533,6 +4767,13 @@ const EXTRA_UI_I18N = {
       setText("uploadBtnText", "upload");
       setText("emptyUploadBtn", "upload");
       setText("tryDemoBtn", "tryDemo");
+      setText("copyPromptQuickBtn", "copyPrompt");
+      setText("copyPromptBtn", "copyPrompt");
+      setText("hStart0T", "hStart0T");
+      setText("hStart0Guide", "hStart0Guide");
+      setText("hStart0D", "hStart0D");
+      setText("sendPromptBtn", "sendPrompt");
+      setText("sendPromptQuickBtn", "sendPrompt");
       setText("emptyTitle", "emptyTitle");
       setText("emptySub", "emptySub");
       setText("emptyChip1", "chip1");
@@ -4625,6 +4866,7 @@ const EXTRA_UI_I18N = {
       setText("helpModalSub", "helpSub");
       setAttr("helpCloseBtn", "aria-label", "helpCloseAria");
       setText("helpOkBtn", "helpOk");
+      setText("lblDontShowGuide", "dontShowGuide");
       setText("hTabStart", "hTabStart");
       setText("hTabLayers", "hTabLayers");
       setText("hTabTips", "hTabTips");
@@ -5974,7 +6216,14 @@ const EXTRA_UI_I18N = {
     });
 
     function openHelp() { els.helpModal.classList.remove("hidden"); els.helpCloseBtn.focus(); }
-    function closeHelp() { els.helpModal.classList.add("hidden"); }
+    function closeHelp() {
+      els.helpModal.classList.add("hidden");
+      if (els.dontShowGuideChk && els.dontShowGuideChk.checked) {
+        lsSet("seen_guide_v1", "1");
+      } else {
+        lsSet("seen_guide_v1", "0");
+      }
+    }
     els.helpBtn.addEventListener("click", openHelp);
     els.helpCloseBtn.addEventListener("click", closeHelp);
     els.helpOkBtn.addEventListener("click", closeHelp);
@@ -6005,6 +6254,30 @@ const EXTRA_UI_I18N = {
     });
 
     // --- Layer Export, JSON Copy & HTZ Export ---
+    async function copyGreenPrompt() {
+      const text = t("hStart0D");
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement("textarea"); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      showToast(t("tPromptCopied"));
+    }
+    async function sendGreenPrompt() {
+      const text = t("hStart0D");
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement("textarea"); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      showToast(t("tPromptSent"));
+      window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
+    }
+    els.copyPromptBtn.addEventListener("click", copyGreenPrompt);
+    els.copyPromptQuickBtn.addEventListener("click", e => { e.stopPropagation(); copyGreenPrompt(); });
+    els.sendPromptBtn.addEventListener("click", sendGreenPrompt);
+    els.sendPromptQuickBtn.addEventListener("click", e => { e.stopPropagation(); sendGreenPrompt(); });
+
     els.copyJsonBtn.addEventListener("click", async () => {
       const text = els.jsonPreview.textContent;
       try { await navigator.clipboard.writeText(text); }
@@ -6256,6 +6529,9 @@ const EXTRA_UI_I18N = {
     // Init
     checkApkDup();
     applyLanguage();
+    const hideGuide = lsGet("seen_guide_v1", "0") === "1";
+    if (els.dontShowGuideChk) els.dontShowGuideChk.checked = hideGuide;
+    if (!hideGuide) openHelp();
   })();
   </script>
 </body>
